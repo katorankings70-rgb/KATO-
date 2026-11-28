@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kato Zion Tech | Software Development & Systems - Kato Rankings</title>
+<meta name="description" content="Kato Zion Tech - Professional software development in Kampala, Uganda. Websites, management systems, bulk SMS, API integrations. By Kato Rankings.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0B1A33;--cyan:#0090C7;--cyan-light:#E6F4FB;--green:#0A8A4A;--green-light:#E6F4EC;--gray:#5B6B82;--light:#F7F9FC;--border:#E6EAF0;--dark:#0B1A33}
+body{font-family:'Inter',sans-serif;background:#fff;color:var(--dark);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.3px}
+a{text-decoration:none}
+.container{max-width:1160px;margin:auto;padding:0 24px}
+.topbar{background:var(--navy);color:#fff;padding:9px 0;font-size:13px}
+.topbar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar a{color:#fff;font-weight:500}
+.topbar span{color:#7ED6F2}
+nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;color:var(--dark);letter-spacing:-.5px}
+.logo img{width:46px;height:46px;object-fit:cover;border-radius:10px;border:1px solid var(--border);background:#fff}
+.logo small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--cyan);font-weight:700}
+.nav-links{display:flex;gap:32px;list-style:none;font-weight:600;font-size:14px}
+.nav-links a{color:var(--dark)}
+.nav-links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:.25s}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--cyan);transform:translateY(-1px)}
+.btn-cyan{background:var(--cyan);color:#fff}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-tiktok{background:#111;color:#fff}
+.menu-btn{width:46px;height:46px;border-radius:8px;background:var(--navy);color:#fff;font-size:19px;border:none;cursor:pointer;display:none;align-items:center;justify-content:center}
+.menu-overlay{position:fixed;inset:0;background:rgba(11,26,51,.6);backdrop-filter:blur(3px);z-index:2000;opacity:0;pointer-events:none;transition:.3s}
+.menu-overlay.active{opacity:1;pointer-events:auto}
+.mobile-drawer{position:fixed;top:0;right:-100%;width:340px;max-width:90vw;height:100vh;background:#fff;z-index:2001;transition:.4s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.2);overflow-y:auto}
+.mobile-drawer.active{right:0}
+.drawer-top{background:var(--navy);color:#fff;padding:22px 20px 18px;position:relative}
+.drawer-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:16px;cursor:pointer}
+.drawer-profile{display:flex;align-items:center;gap:12px;margin-top:10px}
+.drawer-profile img{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid #fff}
+.drawer-profile b{font-size:16px;display:block}
+.drawer-profile span{font-size:12px;color:#CBD5E8;display:block}
+.drawer-profile .available{display:inline-block;background:#fff;color:var(--navy);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;margin-top:6px}
+.drawer-links{padding:16px 12px;list-style:none}
+.drawer-links a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--dark);font-weight:600;font-size:15px}
+.drawer-links a:hover{background:var(--light)}
+.drawer-links .num{font-size:11px;color:var(--cyan);font-weight:700;width:22px}
+.drawer-cta{margin:0 14px 14px;background:var(--light);border:1px solid var(--border);border-radius:12px;padding:16px}
+.drawer-cta b{font-size:14px}
+.drawer-cta p{font-size:12px;color:var(--gray);margin:6px 0 12px}
+.drawer-cta .btn{width:100%;justify-content:center}
+.drawer-socials{margin-top:auto;padding:16px 14px 22px;border-top:1px solid var(--border);text-align:center}
+.drawer-socials p{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--gray);margin-bottom:12px}
+.social-icons{display:flex;justify-content:center;gap:10px}
+.social-icons a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:.2s;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.social-icons a:hover{transform:translateY(-2px)}
+.social-icons svg{width:22px;height:22px;fill:#fff;display:block}
+.s-tiktok{background:#111}.s-wa{background:#25D366}.s-gmail{background:#EA4335}.s-x{background:#000}
+.hero{background:linear-gradient(180deg,#F7F9FC 0%,#fff 100%);padding:56px 0 56px;border-bottom:1px solid var(--border)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--gray)}
+.eyebrow i{width:8px;height:8px;background:#00C853;border-radius:50%;display:inline-block}
+.hero h1{font-size:48px;line-height:1.05;margin:18px 0 16px;font-weight:800}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--gray);font-size:16px;max-width:560px}
+.hero-profile{display:flex;align-items:center;gap:12px;margin:22px 0;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-width:460px}
+.hero-profile img{width:52px;height:52px;object-fit:cover;border-radius:50%}
+.hero-profile b{font-size:15px}
+.hero-profile span{font-size:12px;color:var(--gray);display:block}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero-btns svg{width:18px;height:18px;fill:#fff}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-meta a{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--dark)}
+.hero-meta a:hover{border-color:var(--cyan)}
+.hero-meta svg{width:16px;height:16px;fill:#111}
+.hero-meta a:nth-child(2) svg{fill:#000}
+.hero-meta a:nth-child(3) svg{fill:#25D366}
+.hero-meta a:nth-child(4) svg{fill:#EA4335}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.stat b{font-size:24px;display:block}
+.stat span{font-size:12px;color:var(--gray)}
+.hero-card{background:var(--navy);color:#fff;border-radius:16px;padding:24px}
+.hero-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hero-card-top b{font-size:14px}
+.hero-card-top span{font-size:11px;background:rgba(255,255,255,.15);padding:5px 10px;border-radius:999px;font-weight:600}
+.hero-card-logo{text-align:center;padding:10px 0 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.hero-card-logo img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.25);background:#fff}
+.hero-card-logo p{font-size:11px;letter-spacing:2px;font-weight:700;color:#CBD5E8;margin-top:8px}
+.hero-card-list{list-style:none;margin-top:16px}
+.hero-card-list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.hero-card-list li:last-child{border:none}
+.hero-card-list strong{color:#fff}
+.hero-card-list span{color:#CBD5E8;font-size:13px;display:block}
+.check{width:24px;height:24px;background:#00C853;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:0 0 24px;font-weight:700}
+section{padding:64px 0}
+.section-head{max-width:680px;margin:0 auto 36px;text-align:center}
+.section-head span{color:var(--cyan);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.section-head h2{font-size:34px;margin:10px 0;line-height:1.15}
+.section-head p{color:var(--gray)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;transition:.25s}
+.card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.card-icon{width:52px;height:52px;border-radius:12px;background:var(--cyan-light);display:grid;place-items:center;font-size:16px;margin-bottom:14px;font-weight:800;color:var(--navy)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--gray);font-size:14px}
+.card ul{list-style:none;margin-top:14px;font-size:13px}
+.card li{padding:7px 0;border-top:1px dashed var(--border);display:flex;justify-content:space-between;gap:10px}
+.card li span:last-child{color:var(--dark);font-weight:600;text-align:right}
+.price{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.price b{font-size:15px}
+.price a{font-size:13px;font-weight:700;color:var(--cyan)}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:24px;align-items:stretch}
+.about-card{background:var(--navy);border-radius:16px;padding:28px;color:#fff}
+.about-card img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.3)}
+.about-card h3{font-size:24px;margin:14px 0 8px;line-height:1.2}
+.about-card p{color:#CBD5E8;font-size:14px;margin-bottom:12px}
+.about-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.about-list div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:12px;border-radius:10px}
+.about-list b{font-size:14px}
+.about-list span{font-size:11px;color:#CBD5E8;display:block}
+.timeline{list-style:none}
+.timeline li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.timeline li:last-child{border:none}
+.timeline .year{flex:0 0 72px;background:var(--navy);color:#fff;height:30px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:12px}
+.timeline b{display:block;font-size:14px}
+.timeline span{color:var(--gray);font-size:13px}
+.featured{background:var(--navy);color:#fff;border-radius:16px;padding:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.featured h3{font-size:28px;line-height:1.15}
+.featured p{color:#CBD5E8;font-size:14px;margin:12px 0}
+.pill{display:inline-block;background:#fff;color:var(--navy);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.mockup{background:#fff;border-radius:12px;padding:18px;color:var(--dark)}
+.mockup-top{display:flex;gap:6px;margin-bottom:14px;align-items:center}
+.dot2{width:10px;height:10px;border-radius:50%;background:#E5E7EB}
+.sms-box{background:#F7F9FC;border-radius:10px;padding:12px}
+.sms-row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--border);padding:11px;border-radius:10px;margin-bottom:8px}
+.sms-row .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:0 0 36px}
+.sms-row b{font-size:13px}
+.sms-row span{font-size:11px;color:var(--gray);display:block}
+.sms-row em{margin-left:auto;font-style:normal;font-size:11px;background:var(--green-light);color:var(--green);padding:4px 8px;border-radius:999px;font-weight:700}
+.tiktok-section{background:#111;color:#fff;border-radius:16px;padding:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.tiktok-section h3{font-size:26px;line-height:1.2}
+.tiktok-section p{color:#CBD5E8;font-size:14px;margin:10px 0}
+.tiktok-section .btn svg{width:18px;height:18px;fill:#fff}
+.tiktok-card{background:#fff;color:var(--dark);border-radius:12px;padding:18px;text-align:center}
+.tiktok-card img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid var(--cyan)}
+.icon-row{display:flex;gap:10px;margin-top:16px}
+.icon-row a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.icon-row svg{width:18px;height:18px;fill:#fff}
+.testimonials{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.testi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px}
+.testi p{font-size:14px;color:var(--dark);line-height:1.7}
+.testi b{font-size:13px;display:block;margin-top:12px}
+.testi span{font-size:12px;color:var(--gray)}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px}
+.step-num{width:36px;height:36px;background:var(--navy);color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:700;margin-bottom:12px;font-size:14px}
+.step h4{font-size:15px}
+.step p{font-size:13px;color:var(--gray);margin-top:6px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px}
+.contact-card h3{font-size:18px;margin-bottom:14px}
+.contact-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:#F7F9FC;margin-bottom:10px}
+.contact-item .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex:0 0 44px;background:#fff;border:1px solid var(--border)}
+.contact-item .ic svg{width:22px;height:22px}
+.contact-item b{font-size:14px;display:block}
+.contact-item span{font-size:13px;color:var(--gray)}
+input,textarea,select{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;margin-bottom:12px;outline:none;background:#fff}
+input:focus,textarea:focus{border-color:var(--cyan)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{background:var(--navy);color:#fff;padding:40px 0 18px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h4{font-size:14px;margin-bottom:12px}
+footer a,footer p{color:#CBD5E8;font-size:13px;line-height:1.7;display:block;margin-bottom:6px}
+footer .socials{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.socials a{width:40px;height:40px;background:rgba(255,255,255,.12);border-radius:50%;display:grid;place-items:center}
+.socials a:hover{background:#fff}
+.socials a svg{width:18px;height:18px;fill:#fff}
+.socials a:hover svg{fill:var(--navy)}
+.footer-logo{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#fff;margin-bottom:12px}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:24px;padding-top:14px;text-align:center;font-size:12px;color:#93A5C3}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 25px rgba(37,211,102,.4)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@media(max-width:900px){
+.hero-grid,.about-grid,.featured,.tiktok-section,.contact-grid,.footer-grid,.testimonials{grid-template-columns:1fr}
+.hero h1{font-size:36px}
+.nav-links{display:none}
+.menu-btn{display:flex}
+.grid-3,.process{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+.grid-3,.process,.form-row,.hero-stats{grid-template-columns:1fr}
+.hero h1{font-size:32px}
+.section-head h2{font-size:28px}
+.hero-btns .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>Kato Zion Tech — Professional Software Development</span><span><a href="tel:+256742965591">+256 742 965 591</a> &nbsp;|&nbsp; <a href="mailto:katorankings70@gmail.com">katorankings70@gmail.com</a></span></div></div>
+
+<nav><div class="container nav-inner">
+<a href="#" class="logo"><img src="logo.png" alt="Kato Zion Tech Logo"><span>KATO ZION<small>TECH</small></span></a>
+<ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#tiktok">TikTok</a></li><li><a href="#contact">Contact</a></li></ul>
+<div style="display:flex;gap:10px;align-items:center"><a class="btn btn-primary" href="https://wa.me/256742965591?text=Hello%20Kato%20Zion%20Tech%2C%20I%20need%20a%20project" target="_blank">Get a Quote</a><button class="menu-btn" onclick="openMenu()">☰</button></div>
+</div></nav>
+
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<aside class="mobile-drawer" id="mobileDrawer">
+<div class="drawer-top"><button class="drawer-close" onclick="closeMenu()">✕</button><img src="logo.png" alt="Kato Zion Tech" style="width:42px;height:42px;object-fit:cover;border-radius:8px;background:#fff"><div class="drawer-profile"><img src="kato.jpg" alt="Kato Rankings"><div><b>Kato Rankings</b><span>Founder, Kato Zion Tech • Kampala</span><span class="available">Available for Projects</span></div></div></div>
+<ul class="drawer-links" style="list-style:none">
+<li><a href="#home" onclick="closeMenu()"><span class="num">01</span> Home</a></li>
+<li><a href="#services" onclick="closeMenu()"><span class="num">02</span> Services</a></li>
+<li><a href="#about" onclick="closeMenu()"><span class="num">03</span> About Kato</a></li>
+<li><a href="#projects" onclick="closeMenu()"><span class="num">04</span> Projects</a></li>
+<li><a href="#tiktok" onclick="closeMenu()"><span class="num">05</span> TikTok</a></li>
+<li><a href="#process" onclick="closeMenu()"><span class="num">06</span> Process</a></li>
+<li><a href="#contact" onclick="closeMenu()"><span class="num">07</span> Contact</a></li>
+</ul>
+<div class="drawer-cta"><b>Start Your Project</b><p>Request a professional quote. Response within 24 hours.</p><a class="btn btn-primary" href="https://wa.me/256742965591" target="_blank">Request Quote →</a></div>
+<div class="drawer-socials"><p>CONNECT WITH KATO ZION TECH</p><div class="social-icons">
+<a class="s-tiktok" href="https://www.tiktok.com/@www.katorankingx" target="_blank" title="TikTok @www.katorankingx"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+<a class="s-wa" href="https://wa.me/256742965591" target="_blank" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.6 14.1c-.3.8-1.5 1.5-2.1 1.6-.6.1-1.3.1-2.1-.2-2.6-1-4.3-3.4-4.4-3.6-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.3.5.7 1 1.2 1.5.6.6 1.2 1 1.7 1.3.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.4.1.1.1.7-.2 1.5z"/></svg></a>
+<a class="s-gmail" href="mailto:katorankings70@gmail.com" title="Gmail"><svg viewBox="0 0 24 24"><path d="M24 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 18.5v-13A1.5 1.5 0 0 1 1.5 4h21A1.5 1.5 0 0 1 24 5.5zM12 13.5L1.5 6.5V18h21V6.5L12 13.5zM12 11.5L22.5 5.5H1.5L12 11.5z"/></svg></a>
+<a class="s-x" href="https://x.com/KRankings81951" target="_blank" title="X @KRankings81951"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg></a>
+</div><p style="margin-top:12px;letter-spacing:0;text-transform:none;font-weight:500;color:#5B6B82;font-size:12px">TikTok: @www.katorankingx<br>X: @KRankings81951 • Gmail: katorankings70@gmail.com</p></div>
+</aside>
+<script>
+function openMenu(){document.getElementById('mobileDrawer').classList.add('active');document.getElementById('menuOverlay').classList.add('active');document.body.style.overflow='hidden'}
+function closeMenu(){document.getElementById('mobileDrawer').classList.remove('active');document.getElementById('menuOverlay').classList.remove('active');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape') closeMenu()});
+</script>
+
+<header class="hero" id="home"><div class="container hero-grid">
+<div>
+<div class="eyebrow"><i></i> Available for New Projects — Kampala & Remote</div>
+<h1>Software That Works<br>For Your <span>Business.</span></h1>
+<p><strong style="color:#0B1A33">Kato Zion Tech</strong> is a software development firm in Kampala, Uganda, founded by <strong style="color:#0B1A33">Kato Rankings</strong>. We design, build and deploy websites, management systems and messaging platforms that organisations actually use every day.</p>
+<div class="hero-profile"><img src="kato.jpg" alt="Kato Rankings"><div><b>Kato Rankings</b><span>Founder, Kato Zion Tech • Full Stack Developer</span></div><span style="margin-left:auto;background:#E6F4EC;color:#0A8A4A;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px">Verified</span></div>
+<div class="hero-btns"><a class="btn btn-primary" href="https://wa.me/256742965591?text=Hello%20Kato%2C%20I%20need%20a%20professional%20project" target="_blank">Request a Quote →</a><a class="btn btn-outline" href="#projects">View Projects</a><a class="btn btn-tiktok" href="https://www.tiktok.com/@www.katorankingx" target="_blank"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg> TikTok</a></div>
+<div class="hero-meta">
+<a href="https://www.tiktok.com/@www.katorankingx" target="_blank"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg> TikTok @www.katorankingx</a>
+<a href="https://x.com/KRankings81951" target="_blank"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg> X @KRankings81951</a>
+<a href="https://wa.me/256742965591" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.6 14.1c-.3.8-1.5 1.5-2.1 1.6-.6.1-1.3.1-2.1-.2-2.6-1-4.3-3.4-4.4-3.6-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.3.5.7 1 1.2 1.5.6.6 1.2 1 1.7 1.3.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.4.1.1.1.7-.2 1.5z"/></svg> WhatsApp</a>
+<a href="mailto:katorankings70@gmail.com"><svg viewBox="0 0 24 24"><path d="M24 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 18.5v-13A1.5 1.5 0 0 1 1.5 4h21A1.5 1.5 0 0 1 24 5.5zM12 13.5L1.5 6.5V18h21V6.5L12 13.5zM12 11.5L22.5 5.5H1.5L12 11.5z"/></svg> Gmail</a>
+</div>
+<div class="hero-stats"><div class="stat"><b>15+ Projects</b><span>Delivered & In Use</span></div><div class="stat"><b>100% Full Stack</b><span>Frontend, Backend, Database</span></div><div class="stat"><b>24h Response</b><span>Professional Support</span></div></div>
+</div>
+<div class="hero-card">
+<div class="hero-card-top"><b>Why Kato Zion Tech</b><span>EST. KAMPALA</span></div>
+<div class="hero-card-logo"><img src="logo.png" alt="Kato Zion Tech Logo"><p>KATO ZION TECH</p></div>
+<ul class="hero-card-list">
+<li><span class="check">✓</span><div><strong>On-Time Delivery</strong><span>Clear timeline, weekly updates, no ghosting.</span></div></li>
+<li><span class="check">✓</span><div><strong>Built for Uganda</strong><span>MTN MoMo, Airtel Money, SMS, local workflows.</span></div></li>
+<li><span class="check">✓</span><div><strong>Secure & Documented</strong><span>Clean code, login roles, backups, training.</span></div></li>
+<li><span class="check">✓</span><div><strong>Support After Launch</strong><span>We stay after deployment. Your system keeps working.</span></div></li>
+</ul>
+</div>
+</div></header>
+
+<section id="services" style="padding-top:48px"><div class="container">
+<div class="section-head"><span>Services</span><h2>Complete Software Solutions For Growing Organisations</h2><p>From a corporate website to a full management system — one team, one contract, one delivery.</p></div>
+<div class="grid-3">
+<div class="card"><div class="card-icon">01</div><h3>Websites & Web Applications</h3><p>Corporate websites, portfolios, school and church websites, e-commerce. Fast, secure, mobile-first.</p><ul><li><span>Business Website</span><span>From UGX 350k</span></li><li><span>Portfolio / Brand Site</span><span>From UGX 250k</span></li><li><span>E-commerce Store</span><span>Custom Quote</span></li></ul><div class="price"><b>Delivery: 7 - 14 Days</b><a href="https://wa.me/256742965591" target="_blank">Enquire →</a></div></div>
+<div class="card"><div class="card-icon">02</div><h3>Management Systems</h3><p>Hostel, hospital, school, library, SACCO, restaurant systems with roles, reports and receipts.</p><ul><li><span>Login + Roles</span><span>Admin / Staff / User</span></li><li><span>Dashboard + Reports</span><span>PDF Export</span></li><li><span>Payments</span><span>MoMo Integration</span></li></ul><div class="price"><b>Delivery: 14 - 30 Days</b><a href="https://wa.me/256742965591" target="_blank">Enquire →</a></div></div>
+<div class="card"><div class="card-icon">03</div><h3>Bulk SMS & Messaging</h3><p>Bulk SMS for schools, churches and businesses. Notifications, reminders, OTPs.</p><ul><li><span>Uganda SMS Platform</span><span>Live</span></li><li><span>Bulk SMS</span><span>From UGX 50 / SMS</span></li><li><span>OTP & API</span><span>Available</span></li></ul><div class="price"><b>Setup: Same Day</b><a href="https://uganda-sms.vercel.app/" target="_blank">View Platform →</a></div></div>
+<div class="card"><div class="card-icon">04</div><h3>System Repair & Audits</h3><p>We audit and fix broken websites, slow systems, bugs, security issues and database errors.</p><ul><li><span>Website Audit</span><span>Free Diagnosis</span></li><li><span>Bug Fixing</span><span>Fixed Price</span></li><li><span>Security & Backup</span><span>Included</span></li></ul><div class="price"><b>Response: Within 24h</b><a href="https://wa.me/256742965591" target="_blank">Enquire →</a></div></div>
+<div class="card"><div class="card-icon">05</div><h3>APIs & Integrations</h3><p>Connect your system to MTN MoMo, Airtel Money, SMS, email, WhatsApp and payment gateways.</p><ul><li><span>MTN MoMo / Airtel</span><span>Live Integration</span></li><li><span>WhatsApp / Email</span><span>Automation</span></li><li><span>REST API</span><span>Documentation</span></li></ul><div class="price"><b>Delivery: 7 - 21 Days</b><a href="https://wa.me/256742965591" target="_blank">Enquire →</a></div></div>
+<div class="card"><div class="card-icon">06</div><h3>Branding & UI Design</h3><p>Professional logo, brand kit, flyers and UI design that builds trust with your customers.</p><ul><li><span>Logo + Brand Kit</span><span>Professional</span></li><li><span>Corporate Flyers</span><span>Print-Ready</span></li><li><span>UI in Figma</span><span>Prototype</span></li></ul><div class="price"><b>Delivery: 3 - 7 Days</b><a href="https://wa.me/256742965591" target="_blank">Enquire →</a></div></div>
+</div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="container">
+<div class="section-head"><span>About</span><h2>Led By A Developer Who Delivers</h2></div>
+<div class="about-grid">
+<div class="about-card">
+<img src="kato.jpg" alt="Kato Rankings">
+<h3>Kato Rankings<br>Founder, Kato Zion Tech</h3>
+<p>Full Stack Developer based in Kampala, Uganda. I founded Kato Zion Tech on a simple standard: if we accept a project, we finish it — on time, documented, and working.</p>
+<p>Our work is used by schools, businesses and organisations across Uganda. We do not sell promises. We deliver working software.</p>
+<div class="about-list"><div><b>Frontend + Backend</b><span>Complete Stack</span></div><div><b>Uganda First</b><span>MoMo, SMS, Local Needs</span></div><div><b>Clean Code</b><span>Secure & Documented</span></div><div><b>On Time</b><span>Clear Timelines</span></div></div>
+</div>
+<div class="card" style="padding:26px">
+<h3 style="font-size:18px">Professional Background</h3>
+<ul class="timeline">
+<li><span class="year">NOW</span><div><b>Founder — Kato Zion Tech</b><span>Leading delivery of websites, systems and Uganda SMS Platform for clients in Uganda.</span></div></li>
+<li><span class="year">2024</span><div><b>Full Stack Developer</b><span>Delivered hostel, hospital, library and e-commerce systems — frontend, backend, database, deployment.</span></div></li>
+<li><span class="year">2023</span><div><b>Applied Development</b><span>Built production applications used by real organisations, not demos.</span></div></li>
+<li><span class="year">STANDARD</span><div><b>Our Commitment</b><span>Written scope, fixed timeline, live demo, training and post-launch support.</span></div></li>
+</ul>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn btn-primary" href="https://wa.me/256742965591" target="_blank">Contact Kato</a><a class="btn btn-outline" href="mailto:katorankings70@gmail.com">Email</a><a class="btn btn-outline" href="https://x.com/KRankings81951" target="_blank">X Profile</a><a class="btn btn-tiktok" href="https://www.tiktok.com/@www.katorankingx" target="_blank"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg> TikTok</a></div>
+</div>
+</div>
+</div></section>
+
+<section id="projects" style="padding-top:0"><div class="container">
+<div class="section-head"><span>Featured Project</span><h2>Proven Work, In Production</h2></div>
+<div class="featured">
+<div><span class="pill">LIVE IN PRODUCTION</span><h3 style="margin-top:14px">Uganda SMS Platform</h3><p>A complete bulk SMS platform for Uganda. Schools send fee reminders, churches send announcements, businesses send promotions and OTPs — from one secure dashboard.</p><p><strong style="color:#fff">Capabilities:</strong> Bulk SMS • Contact Groups • Scheduling • Delivery Reports • OTP • Notifications</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-cyan" href="https://uganda-sms.vercel.app/" target="_blank">View Live Platform ↗</a><a class="btn" style="background:#fff;color:#0B1A33" href="https://wa.me/256742965591?text=Hello%2C%20I%20need%20bulk%20SMS" target="_blank">Request Bulk SMS</a></div></div>
+<div class="mockup"><div class="mockup-top"><span class="dot2"></span><span class="dot2"></span><span class="dot2"></span><span style="font-size:12px;color:#5B6B82;margin-left:6px">uganda-sms.vercel.app — Dashboard</span></div><div class="sms-box"><div class="sms-row"><span class="avatar" style="background:#0090C7">S</span><div><b>School Fees Reminder</b><span>245 recipients • Delivered</span></div><em>98% Delivered</em></div><div class="sms-row"><span class="avatar" style="background:#0B1A33">C</span><div><b>Church Announcement</b><span>120 recipients • Delivered</span></div><em>100% Delivered</em></div><div class="sms-row"><span class="avatar" style="background:#0A8A4A">B</span><div><b>Business Promotion</b><span>500 recipients • Delivered</span></div><em>97% Delivered</em></div><div style="background:#0B1A33;color:#fff;border-radius:10px;padding:12px;text-align:center;font-size:13px;font-weight:600;margin-top:10px">Bulk SMS From UGX 50 / SMS — Setup Same Day</div></div></div>
+</div>
+<div class="grid-3" style="margin-top:20px"><div class="card"><h3>Hostel Management System</h3><p>Room allocation, student registration, MoMo payments, receipts, occupancy reports.</p><span class="tag">PHP + MySQL + MoMo</span></div><div class="card"><h3>Hospital Management System</h3><p>Patient registration, doctors, pharmacy, billing and reporting for clinics.</p><span class="tag">Full Stack System</span></div><div class="card"><h3>E-commerce Platform</h3><p>Product catalogue, cart, checkout, admin panel and order tracking.</p><span class="tag">Laravel + React</span></div></div>
+</div></section>
+
+<section id="tiktok" style="padding-top:0"><div class="container">
+<div class="tiktok-section">
+<div><span class="pill" style="background:#fff;color:#111">FOLLOW ON TIKTOK</span><h3 style="margin-top:12px">See The Work, Not Just The Promise</h3><p>Short, professional walkthroughs: how we build websites, fix systems, launch platforms, and what a project actually costs in Uganda.</p><p><strong style="color:#fff">@www.katorankingx • Kato Rankings • Kato Zion Tech</strong></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" style="background:#fff;color:#111" href="https://www.tiktok.com/@www.katorankingx" target="_blank"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg> Follow on TikTok</a><a class="btn btn-cyan" href="https://wa.me/256742965591" target="_blank">WhatsApp</a></div><div class="icon-row"><a href="https://www.tiktok.com/@www.katorankingx" target="_blank" style="background:#fff"><svg viewBox="0 0 24 24" style="fill:#111"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a><a href="https://wa.me/256742965591" target="_blank" style="background:#25D366"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.6 14.1c-.3.8-1.5 1.5-2.1 1.6-.6.1-1.3.1-2.1-.2-2.6-1-4.3-3.4-4.4-3.6-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.3.5.7 1 1.2 1.5.6.6 1.2 1 1.7 1.3.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.4.1.1.1.7-.2 1.5z"/></svg></a><a href="mailto:katorankings70@gmail.com" style="background:#EA4335"><svg viewBox="0 0 24 24"><path d="M24 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 18.5v-13A1.5 1.5 0 0 1 1.5 4h21A1.5 1.5 0 0 1 24 5.5zM12 13.5L1.5 6.5V18h21V6.5L12 13.5zM12 11.5L22.5 5.5H1.5L12 11.5z"/></svg></a><a href="https://x.com/KRankings81951" target="_blank" style="background:#000"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg></a></div></div>
+<div class="tiktok-card"><img src="kato.jpg" alt="Kato Rankings"><h3 style="font-size:18px;margin-top:8px">Kato Rankings</h3><p style="font-size:13px;color:#5B6B82">@www.katorankingx</p><p style="font-size:13px;color:#0B1A33;margin:10px 0">Founder, Kato Zion Tech<br>Full Stack Developer | Kampala, Uganda</p><div style="background:#111;color:#fff;border-radius:8px;padding:10px;font-size:13px;font-weight:600">Professional Builds • Clear Pricing</div></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="container">
+<div class="section-head"><span>Client Feedback</span><h2>Trusted By Organisations That Need Results</h2></div>
+<div class="testimonials">
+<div class="testi"><p>"Kato delivered our system on time, with training for our staff. The system is still running and our reporting is now much easier."</p><b>School Administrator</b><span>Uganda SMS Platform Client — Kampala</span></div>
+<div class="testi"><p>"Professional communication from start to finish. Scope was clear, price was fixed, and we got a live demo before launch."</p><b>Business Owner</b><span>Website & System Client — Kampala</span></div>
+</div>
+</div></section>
+
+<section id="process" style="padding-top:0"><div class="container">
+<div class="section-head"><span>Process</span><h2>A Clear, Professional Process</h2></div>
+<div class="process">
+<div class="step"><div class="step-num">01</div><h4>Consultation</h4><p>We understand your problem, requirements and budget. Free initial consultation.</p></div>
+<div class="step"><div class="step-num">02</div><h4>Proposal</h4><p>Written scope, fixed price and timeline. No hidden charges. You approve.</p></div>
+<div class="step"><div class="step-num">03</div><h4>Development</h4><p>We build with regular updates and a live demo for your review.</p></div>
+<div class="step"><div class="step-num">04</div><h4>Deployment & Support</h4><p>Launch, training and ongoing support. Your system stays operational.</p></div>
+</div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="container">
+<div class="section-head"><span>Contact</span><h2>Request A Professional Quote</h2><p>Describe your project. We respond within 24 hours with next steps.</p></div>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Contact Kato Zion Tech</h3>
+<a href="https://wa.me/256742965591" target="_blank" class="contact-item"><span class="ic"><svg viewBox="0 0 24 24" style="fill:#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.6 14.1c-.3.8-1.5 1.5-2.1 1.6-.6.1-1.3.1-2.1-.2-2.6-1-4.3-3.4-4.4-3.6-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.3.5.7 1 1.2 1.5.6.6 1.2 1 1.7 1.3.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.4.1.1.1.7-.2 1.5z"/></svg></span><span><b>WhatsApp — Fastest</b><span>+256 742 965 591</span></span></a>
+<a href="tel:+256742965591" class="contact-item"><span class="ic"><svg viewBox="0 0 24 24" style="fill:#0B1A33"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span><b>Phone</b><span>+256 742 965 591</span></span></a>
+<a href="mailto:katorankings70@gmail.com" class="contact-item"><span class="ic"><svg viewBox="0 0 24 24" style="fill:#EA4335"><path d="M24 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 18.5v-13A1.5 1.5 0 0 1 1.5 4h21A1.5 1.5 0 0 1 24 5.5zM12 13.5L1.5 6.5V18h21V6.5L12 13.5zM12 11.5L22.5 5.5H1.5L12 11.5z"/></svg></span><span><b>Gmail</b><span>katorankings70@gmail.com</span></span></a>
+<a href="https://www.tiktok.com/@www.katorankingx" target="_blank" class="contact-item"><span class="ic"><svg viewBox="0 0 24 24" style="fill:#111"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span><span><b>TikTok</b><span>@www.katorankingx</span></span></a>
+<a href="https://x.com/KRankings81951" target="_blank" class="contact-item"><span class="ic"><svg viewBox="0 0 24 24" style="fill:#000"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg></span><span><b>X (Twitter)</b><span>@KRankings81951</span></span></a>
+<a href="https://github.com/katorankings70-rgb" target="_blank" class="contact-item"><span class="ic"><svg viewBox="0 0 24 24" style="fill:#0B1A33"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.2 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></span><span><b>GitHub</b><span>github.com/katorankings70-rgb</span></span></a>
+</div>
+<div class="contact-card">
+<h3>Project Enquiry Form</h3>
+<form onsubmit="event.preventDefault(); window.open('https://wa.me/256742965591?text=Hello Kato, my name is '+document.getElementById('n').value+'. I need: '+document.getElementById('s').value+'. My budget: '+document.getElementById('b').value,'_blank')">
+<input id="n" placeholder="Full Name *" required>
+<input id="p" placeholder="Phone / WhatsApp">
+<div class="form-row"><select id="s"><option>Business Website</option><option>Management System</option><option>E-commerce Store</option><option>Bulk SMS</option><option>System Repair / Audit</option><option>Other</option></select><select id="b"><option>Budget: 200k - 500k</option><option>Budget: 500k - 1M</option><option>Budget: 1M - 3M</option><option>Budget: 3M+</option></select></div>
+<textarea rows="3" placeholder="Briefly describe your project, timeline and requirements..."></textarea>
+<button class="btn btn-primary" style="width:100%;justify-content:center">Submit Enquiry via WhatsApp →</button>
+<p style="font-size:12px;color:#5B6B82;text-align:center;margin-top:10px">Your details are sent directly to Kato via WhatsApp. No spam.</p>
+</form>
+</div>
+</div>
+</div></section>
+
+<footer><div class="container footer-grid">
+<div><img src="logo.png" class="footer-logo" alt="Kato Zion Tech Logo"><a href="#" class="logo" style="color:#fff"><span>KATO ZION<small>TECH</small></span></a><p>Professional software development in Kampala, Uganda. Websites, systems and messaging platforms that work.</p><div class="socials">
+<a href="https://wa.me/256742965591" target="_blank" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm4.6 14.1c-.3.8-1.5 1.5-2.1 1.6-.6.1-1.3.1-2.1-.2-2.6-1-4.3-3.4-4.4-3.6-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.3.5.7 1 1.2 1.5.6.6 1.2 1 1.7 1.3.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.4.1.1.1.7-.2 1.5z"/></svg></a>
+<a href="https://www.tiktok.com/@www.katorankingx" target="_blank" title="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+<a href="mailto:katorankings70@gmail.com" title="Gmail" style="background:#EA4335"><svg viewBox="0 0 24 24"><path d="M24 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 0 18.5v-13A1.5 1.5 0 0 1 1.5 4h21A1.5 1.5 0 0 1 24 5.5zM12 13.5L1.5 6.5V18h21V6.5L12 13.5zM12 11.5L22.5 5.5H1.5L12 11.5z"/></svg></a>
+<a href="https://x.com/KRankings81951" target="_blank" title="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg></a>
+<a href="https://github.com/katorankings70-rgb" target="_blank" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.2 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a>
+</div></div>
+<div><h4>Services</h4><a href="#services">Websites & Web Apps</a><a href="#services">Management Systems</a><a href="#services">Bulk SMS</a><a href="#services">API & MoMo Integration</a></div>
+<div><h4>Projects</h4><a href="https://uganda-sms.vercel.app/" target="_blank">Uganda SMS Platform</a><a href="#projects">Hostel System</a><a href="#projects">Hospital System</a><a href="#projects">E-commerce Platform</a></div>
+<div><h4>Contact</h4><p>Kampala, Uganda</p><p>+256 742 965 591</p><p>katorankings70@gmail.com</p><p>TikTok: @www.katorankingx</p><p>X: @KRankings81951</p></div>
+</div><div class="copy">© 2026 Kato Zion Tech — Developed by Kato Rankings. All rights reserved. | Kampala, Uganda</div></footer>
+
+<a class="wa-float" href="https://wa.me/256742965591?text=Hello%20Kato%20Zion%20Tech" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.9 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
+
+</body>
+</html>
